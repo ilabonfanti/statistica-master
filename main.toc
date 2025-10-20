@@ -1,0 +1,71 @@
+\babel@toc {english}{}\relax 
+\contentsline {section}{\numberline {1}Modello matematico di un esperimento aleatorio}{4}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Misura di probabilità}{4}{subsection.1.1}%
+\contentsline {section}{\numberline {2}Variabili aleatorie}{5}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Funzione di ripartizione}{5}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Momenti e quantili}{6}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Binomiale}{6}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Poisson}{6}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.5}Normale}{6}{subsection.2.5}%
+\contentsline {subsection}{\numberline {2.6}Distribuzione uniforme continua}{7}{subsection.2.6}%
+\contentsline {subsection}{\numberline {2.7}Distribuzione esponenziale}{7}{subsection.2.7}%
+\contentsline {section}{\numberline {3}Distribuzioni congiunte}{7}{section.3}%
+\contentsline {section}{\numberline {4}Indipendenza di variabili aleatorie}{8}{section.4}%
+\contentsline {section}{\numberline {5}Teoremi limite}{8}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Legge dei Grandi Numeri}{9}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Teorema Centrale del Limite}{9}{subsection.5.2}%
+\contentsline {section}{\numberline {6}Sigma-algebra e valore atteso condizionato}{9}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Sigma-algebra}{10}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Valore atteso condizionato}{10}{subsection.6.2}%
+\contentsline {section}{\numberline {7}Processi stocastici e martingale a tempo discreto}{11}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Martingale}{11}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Passeggiata aleatoria simmetrica monodimensionale}{12}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Martingale and Co}{12}{subsection.7.3}%
+\contentsline {section}{\numberline {8}Processi stocastici e martingale a tempo continuo}{13}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Processi stocastici a tempo continuo}{13}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Processo di Poisson}{13}{subsection.8.2}%
+\contentsline {subsection}{\numberline {8.3}moto Browniano}{15}{subsection.8.3}%
+\contentsline {subsection}{\numberline {8.4}Martingale a tempo continuo}{15}{subsection.8.4}%
+\contentsline {section}{\numberline {9}Statistical Learning}{16}{section.9}%
+\contentsline {subsection}{\numberline {9.1}Statistica descrittiva}{16}{subsection.9.1}%
+\contentsline {subsection}{\numberline {9.2}Indici per dati quantitativi}{16}{subsection.9.2}%
+\contentsline {subsection}{\numberline {9.3}Indici per dati qualitativi}{17}{subsection.9.3}%
+\contentsline {subsection}{\numberline {9.4}Indici per dati quantitativi multivariati}{17}{subsection.9.4}%
+\contentsline {section}{\numberline {10}Statistica inferenziale}{17}{section.10}%
+\contentsline {subsection}{\numberline {10.1}Gaussiane}{18}{subsection.10.1}%
+\contentsline {subsection}{\numberline {10.2}Bernoulli}{18}{subsection.10.2}%
+\contentsline {subsection}{\numberline {10.3}Binomiale}{19}{subsection.10.3}%
+\contentsline {section}{\numberline {11}Statistica Parametrica}{19}{section.11}%
+\contentsline {subsection}{\numberline {11.1}Stimatori puntuali}{19}{subsection.11.1}%
+\contentsline {subsection}{\numberline {11.2}Massima verosimiglianza}{20}{subsection.11.2}%
+\contentsline {subsection}{\numberline {11.3}Stima intervallare}{20}{subsection.11.3}%
+\contentsline {subsubsection}{\numberline {11.3.1}Intervallo Z}{21}{subsubsection.11.3.1}%
+\contentsline {subsubsection}{\numberline {11.3.2}Intervalli Z asintotici - caso bernulliano}{21}{subsubsection.11.3.2}%
+\contentsline {subsubsection}{\numberline {11.3.3}Intervalli t di Student}{21}{subsubsection.11.3.3}%
+\contentsline {subsubsection}{\numberline {11.3.4}intervalli asintotici per la varianza: chi quadro}{22}{subsubsection.11.3.4}%
+\contentsline {subsubsection}{\numberline {11.3.5}Intervalli unilaterali}{22}{subsubsection.11.3.5}%
+\contentsline {subsection}{\numberline {11.4}Test d'ipotesi}{22}{subsection.11.4}%
+\contentsline {subsubsection}{\numberline {11.4.1}Test Z per la media con varianza nota}{23}{subsubsection.11.4.1}%
+\contentsline {subsubsection}{\numberline {11.4.2}p-value}{24}{subsubsection.11.4.2}%
+\contentsline {subsubsection}{\numberline {11.4.3}test unilatero Z a destra}{24}{subsubsection.11.4.3}%
+\contentsline {subsubsection}{\numberline {11.4.4}test asintotico Z}{24}{subsubsection.11.4.4}%
+\contentsline {subsubsection}{\numberline {11.4.5}Test t di Student per la media con varianza sconosciuta}{24}{subsubsection.11.4.5}%
+\contentsline {subsubsection}{\numberline {11.4.6}Test chi quadro per la varianza}{24}{subsubsection.11.4.6}%
+\contentsline {section}{\numberline {12}Supervised Learning}{25}{section.12}%
+\contentsline {subsection}{\numberline {12.1}Regressione lineare}{25}{subsection.12.1}%
+\contentsline {subsection}{\numberline {12.2}Regressione KNN}{26}{subsection.12.2}%
+\contentsline {subsection}{\numberline {12.3}Logistic regression}{26}{subsection.12.3}%
+\contentsline {section}{\numberline {13}Unsupervised Learning}{26}{section.13}%
+\contentsline {subsection}{\numberline {13.1}K means clustering}{26}{subsection.13.1}%
+\contentsline {subsection}{\numberline {13.2}hierarchical clustering}{26}{subsection.13.2}%
+\contentsline {subsection}{\numberline {13.3}Riduzione dimensionale - PCA}{26}{subsection.13.3}%
+\contentsline {section}{\numberline {14}References}{27}{section.14}%
+\contentsline {section}{\numberline {15}MC Methods}{28}{section.15}%
+\contentsline {section}{\numberline {16}Random Generator}{28}{section.16}%
+\contentsline {section}{\numberline {17}Variance Reduction}{28}{section.17}%
+\contentsline {section}{\numberline {18}VAR}{28}{section.18}%
+\contentsline {section}{\numberline {19}Jump Process}{28}{section.19}%
+\contentsline {section}{\numberline {20}Survival Probability}{28}{section.20}%
+\contentsline {section}{\numberline {21}Feynman Kac}{28}{section.21}%
+\contentsline {section}{\numberline {22}Sampling Continuous Process}{28}{section.22}%
+\contentsline {section}{\numberline {23}Jump Diffusion Process}{28}{section.23}%

@@ -1,0 +1,1175 @@
+\documentclass{article}
+
+\usepackage{amsmath, amsthm, amssymb, amsfonts}
+\usepackage{thmtools}
+\usepackage{graphicx}
+\usepackage{setspace}
+\usepackage{geometry}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{framed}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tcolorbox}
+
+\colorlet{LightGray}{White!90!Periwinkle}
+\colorlet{LightOrange}{Orange!15}
+\colorlet{LightGreen}{Green!15}
+
+\newcommand{\HRule}[1]{\rule{\linewidth}{#1}}
+
+\declaretheoremstyle[name=Theorem,]{thmsty}
+\declaretheorem[style=thmsty,numberwithin=section]{theorem}
+\tcolorboxenvironment{theorem}{colback=LightGray}
+
+\declaretheoremstyle[name=Proposition,]{prosty}
+\declaretheorem[style=prosty,numberlike=theorem]{proposition}
+\tcolorboxenvironment{proposition}{colback=LightOrange}
+
+\declaretheoremstyle[name=Principle,]{prcpsty}
+\declaretheorem[style=prcpsty,numberlike=theorem]{principle}
+\tcolorboxenvironment{principle}{colback=LightGreen}
+
+\setstretch{1.2}
+\geometry{
+    textheight=9in,
+    textwidth=5.5in,
+    top=1in,
+    headheight=12pt,
+    headsep=25pt,
+    footskip=30pt
+}
+
+% ------------------------------------------------------------------------------
+
+\begin{document}
+
+% no indent over all the document
+\setlength\parindent{0pt}
+
+% ------------------------------------------------------------------------------
+% Cover Page and ToC
+% ------------------------------------------------------------------------------
+
+\title{ \normalsize \textsc{}
+		\\ [2.0cm]
+		\HRule{1.5pt} \\
+		\LARGE \textbf{\uppercase{Fondamenti di Statistica}
+		\HRule{2.0pt} \\ [0.6cm] \LARGE{Fintech Master} \vspace*{10\baselineskip}}
+		}
+\date{}
+\author{\textbf{Ila} \\ 
+		29 Aprile}
+
+\maketitle
+\newpage
+
+\tableofcontents
+\newpage
+
+% ------------------------------------------------------------------------------
+
+\section{Modello matematico di un esperimento aleatorio}
+
+Descrivere in termini matematici una situazione di incertezza: la probabilità formula e studia il modello matematico, la statistica fa passare dalla situazione reale al modello matematico, se è descrittiva sintetizza i dati tramite grafici, mentre quella inferenziale si occupa di dedurre dai dati il modello probabilistico. 
+
+\textbf{Insieme delle parti}: \(P(\Omega)\) insieme di tutti i sottoinsiemi di \(\Omega\), compresi \(\emptyset\) e \(\Omega\).
+
+\textbf{Spazio campionario}: \(\Omega\) insieme che contiene tutti i possibili esiti di un esperimento aleatorio.
+
+\textbf{Sigma-algebra}: \(F\) collezione di sottoinsiemi di \(\Omega\) che contiene \(\Omega\) e \(\emptyset\), se contiene un insieme contiene anche il suo complemento, chiusa per intersezione finita e unioni numerabili. Quindi se verifica le seguenti proprietà:
+\begin{itemize}
+    \item \(\Omega \in F\)
+    \item \(A \in F \Rightarrow A^c \in F\)
+    \item \(A, B \in F \Rightarrow A \cap B \in F\)
+    \item \(A_1, A_2, ... \in F \Rightarrow \cup_{i=1}^{\infty} A_i \in F\)
+\end{itemize}
+
+\subsection{Misura di probabilità}
+
+\textbf{Spazio di probabilità}: \((\Omega, F, \mathbb{P})\) composto dall'insieme degli esiti, dalla sigma-algebra e dalla misura di probabilità. Modello matematico di un esperimento aleatorio.
+
+\textbf{Misura di probabilità}: \(\mathbb{P}\) funzione che associa ad ogni evento \(A \in F\) un numero reale tra 0 e 1, che rispetta le seguenti proprietà (definizione di Kolmogorov):
+\begin{itemize}
+    \item \(\mathbb{P}(\Omega) = 1\)
+    \item \(A_1, A_2, ... \in F\) disgiunti (\(A_i \cap A_j = \emptyset\) per \(i \neq j\)) allora \(\mathbb{P}(\cup_{i=1}^{\infty} A_i) = \sum_{i=1}^{\infty} \mathbb{P}(A_i)\) ovvero è sigma-additiva
+\end{itemize}
+Tradizionalmente calcolato come eventi favorevoli su casi possibili.
+
+\textbf{proprietà della probabilità}: sia \(\Omega, F, \mathbb{P}\) uno spazio di probabilità, allora le seguenti proprietà sono vere:
+\begin{itemize}
+    \item \(\mathbb{P}(\emptyset) = 0\)
+    \item monotonia: \(A, B \in F, A \subseteq B \Rightarrow \mathbb{P}(A) \leq \mathbb{P}(B)\)
+    \item additività: \(A_1, A_2 \in F\) disgiunti allora 
+    \(\mathbb{P}(\cup_{i=1}^{2} A_i) = \sum_{i=1}^{2} \mathbb{P}(A_i)\)
+    \item additività finita: \(A_1, A_2, ... A_n \in F\) allora 
+    \(\mathbb{P}(\cup_{i=1}^{n} A_i) \leq \sum_{i=1}^{n} \mathbb{P}(A_i)\)
+    \item \(A \in F\) allora \(\mathbb{P}(A^c) = 1 - \mathbb{P}(A)\)
+    \item \(A, B \in F\) allora \(\mathbb{P}(A \cup B) = \mathbb{P}(A) + \mathbb{P}(B) - \mathbb{P}(A \cap B)\)
+\end{itemize}
+
+\section{Variabili aleatorie}
+
+\textbf{Variabile aleatoria}: funzione che associa a degli eventi un numero reale; \(X:\Omega \rightarrow \mathbb{R}\). Discreta se assume un numero finito o numerabile di valori (il suo supporto è un insieme finito o al più numerabile), continua se assume valori nell'insieme reale (se esiste una funzione di \textbf{densità} continua, non negativa per ogni \(x \in \mathbb{R}\), il cui integrale su tutto lo spazio è uguale ad 1, per cui la probabilità dell'evento è data dall'integrale sull'evento della densità). 
+
+\textbf{Funzione di massa di probabilità discreta}: \(p(x) = \mathbb{P}(X=x)\) per \(x \in \mathbb{R}\). Deve rispettare le seguenti proprietà:
+\begin{itemize}
+    \item \(p(x) \geq 0\) per ogni \(x \in \mathbb{R}\)
+    \item \(\sum_{x \in \mathbb{R}} p(x) = 1\)
+    \item \(\mathbb{P}(a \leq X \leq b) = \sum_{a \leq x_i \leq b} p_X(x_i)\)
+\end{itemize}
+
+\textbf{Funzione di densità di probabilità continua}: \(f(x)\) funzione non negativa per ogni \(x \in \mathbb{R}\), tale che \(\int_{-\infty}^{+\infty} f(x) dx = 1\). La probabilità dell'evento \(a \leq X \leq b\) è data da \(\mathbb{P}(a \leq X \leq b) = \int_{a}^{b} f(x) dx\). 
+
+\subsection{Funzione di ripartizione}
+
+\textbf{Funzione di ripartizione di probabilità}: \(F(x) = \mathbb{P}(X \leq x)\) per \(x \in \mathbb{R}\). Ha le seguenti proprietà:
+\begin{itemize}
+    \item \(F(x)\) è monotona non decrescente
+    \item \(\lim_{x \to -\infty} F(x) = 0\)
+    \item \(\lim_{x \to +\infty} F(x) = 1\)
+    \item \(F(x)\) è continua da destra
+    \item \(\mathbb{P}(a < X \leq b) = F(b) - F(a)\)
+\end{itemize}
+
+\textbf{Funzione di ripartizione discreta}:
+\[F(x) = \sum_{x_i \leq x} p(x_i)\]
+\begin{itemize}
+    \item \(F(x)\) è una funzione a gradini (costante a tratti a parte in un numero finito o numerabile di punti), con ampiezza dei salti pari a \(p(x_i) = F(x_i) - F(x_{i-1}) \)
+    \item \(F(x) = \mathbb{P}(X \leq x) = \sum_{x_i \leq x} p(x_i)\)
+\end{itemize}
+
+\textbf{Funzione di ripartizione continua}:
+\[F(x) = \int_{-\infty}^{x} f(t) dt\]
+\begin{itemize}
+    \item \(F(x)\) è assolutamente continua, ovvero continua e derivabile quasi ovunque, infatti \(F(t) - F(t-) = \mathbb{P}(x=t) = \int_{t}^{t} f(x) dx = 0 \)
+    \item \(F(x) = \mathbb{P}(X \leq x) = \int_{-\infty}^{x} f(t) dt\) per ogni \(x \in \mathbb{R}\)
+\end{itemize}
+
+\subsection{Momenti e quantili}
+\textbf{Media}: \(\mathbb{E}(X) = \mu = \sum_{x \in \mathbb{R}} x p(x)\) se \(X\) è discreta, \(\mathbb{E}(X) = \mu = \int_{-\infty}^{+\infty} x f(x) dx\) se \(X\) è continua.
+
+\textbf{Mediana}: valore \(m\) tale che \(\mathbb{P}(X \leq m) = 0.5\).
+
+\textbf{Moda}: valore più frequente
+
+\textbf{Deviazione standard}: \(\sigma = \sqrt{Var(X)}\). Misura la dispersione dei valori intorno alla media; stessa unità di misura della variabile aleatoria.
+
+\textbf{Varianza}: \(Var(X) = \sqrt{\mathbb{E}[(X - \mathbb{E}(X))^2]}\)
+
+\textbf{Deviazione assoluta media}: \(D(X) = \mathbb{E}[|X - \mathbb{E}(X)|]\)
+
+\textbf{Skewness}: \(S(X) = \frac{\mathbb{E}[(X - \mathbb{E}(X))^3]}{\sigma^3}\). Misura la asimmetria della distribuzione intorno alla media. Se \(S(X) > 0\) la distribuzione è asimmetrica a destra, se \(S(X) < 0\) la distribuzione è asimmetrica a sinistra, se \(S(X) = 0\) la distribuzione è simmetrica.
+
+\textbf{Alpha quantile}: \(q_{\alpha}\) tale che \(\mathbb{P}(X \leq q_{\alpha}) = \alpha\), intervallo entro il quale sono distribuiti i primi \(\alpha \%\) dei valori della variabile aleatoria.
+
+\subsection{Binomiale}
+\(X \sim B(n, p)\)
+
+\(X\) variabile aleatoria binomiale con parametri \(n\) e \(p\), che rappresenta il numero di successi in \(n\) prove indipendenti, ognuna con probabilità di successo \(p\). La funzione di massa di probabilità è data da:
+\[p(x) = \mathbb{P}(X=x) = \binom{n}{x} p^x (1-p)^{n-x} \quad x = 0, 1, ..., n\]
+
+La media è \(E(X) = np\) e la varianza è \(Var(X) = np(1-p)\).
+
+\subsection{Poisson}
+\(X \sim Poisson(\lambda)\)
+
+\(X\) variabile aleatoria di Poisson con parametro \(\lambda\), che rappresenta il numero di eventi che si verificano in un intervallo di tempo o spazio, con tasso medio di occorrenza \(\lambda\). La funzione di massa di probabilità è data da:
+\[p(k) = \mathbb{P}(X=k) = \frac{e^{-\lambda} \lambda^k}{k!} \quad k = 0, 1, 2, ...\]
+
+La media è \(E(X) = \lambda\) e la varianza è \(Var(X) = \lambda\).
+
+\subsection{Normale}
+\(X \sim N(\mu, \sigma^2)\)
+
+\(X\) variabile aleatoria normale con media \(\mu\) e varianza \(\sigma^2\). La funzione di densità di probabilità è data da:
+\[f(x) = \frac{1}{\sigma \sqrt{2 \pi}} e^{-\frac{(x - \mu)^2}{2 \sigma^2}} \quad x \in \mathbb{R}\]
+La media è \(E(X) = \mu\) e la varianza è \(Var(X) = \sigma^2\).
+
+
+Normale standard è una variabile aleatoria continua con funzione di densità simile ad una campana, con valor medio uguale a 0 (dove la densità raggiunge valore maggiore), ovvero con \(\mu = 0 \) e \(\sigma^2 = 0\) 
+
+\textbf{Teorema di standardizzazione}: se \(X \sim N(\mu, \sigma^2)\), allora la variabile aleatoria standardizzata \(Z = \frac{X - \mu}{\sigma}\) ha distribuzione normale standard \(N(0, 1)\).
+
+\subsection{Distribuzione uniforme continua}
+
+\(X \sim Unif(a, b)\)
+
+\(X\) variabile aleatoria uniforme continua sull'intervallo \([a, b]\), con \(a < b\). La funzione di densità di probabilità è data da:
+\[f(x) = \frac{1}{b - a} \quad \text{per } x \in [a, b], 0 \text{altrimenti}\]
+
+La funzione di ripartizione è data da:
+\[F(x) = \begin{cases}
+0 & \text{per } x < a \\
+\frac{x - a}{b - a} & \text{per } a \leq x \leq b \\
+1 & \text{per } x > b
+\end{cases}\]
+
+\subsection{Distribuzione esponenziale}
+
+\(X \sim Exp(\lambda)\)
+
+\(X\) variabile aleatoria esponenziale con parametro \(\lambda > 0\), che rappresenta il tempo tra eventi in un processo di Poisson con tasso medio di occorrenza \(\lambda\). La funzione di densità di probabilità è data da:
+\[f(x) = \lambda e^{-\lambda x} \quad \text{per } x \geq 0, 0 \text{altrimenti}\]
+
+La funzione di ripartizione è data da:
+\[F(x) = \begin{cases}
+0 & \text{per } x < 0 \\
+1 - e^{-\lambda x} & \text{per } x \geq 0
+\end{cases}\]
+
+La sua media è \(E(X) = \frac{1}{\lambda}\) e la varianza è \(Var(X) = \frac{1}{\lambda^2}\).
+
+\section{Distribuzioni congiunte}
+
+Consideriamo il caso con più di una variabile: quindi considero un vettore multidimensionale di variabili aleatorie continue o discrete
+\[(X_1, X_2, ... , X_n):\Omega \rightarrow \mathbb{R}^n\]
+
+\textbf{Supporto}: insieme cartesiano dei valori che le variabili aleatorie possono assumere, ovvero dei due supporti: l'insieme dei valori assunti da \((X, Y)\) è un sottoinsieme del supporto delle due (non per forza coincidono).
+
+\textbf{Densità congiunta discreta}: è data da \(p(x_i, y_j) = \mathbb{P}(X = x_i, Y = y_j)\) per \(x_i \in \mathbb{R}, y_j \in \mathbb{R}\). Deve rispettare le seguenti proprietà:
+\begin{itemize}
+    \item \(p(x_i, y_j) \geq 0\) per ogni \(x_i, y_j \in \mathbb{R}\)
+    \item \(\sum_{x_i \in \mathbb{R}} \sum_{y_j \in \mathbb{R}} p(x_i, y_j) = 1\)
+    \item \(\mathbb{P}(a \leq X \leq b, c \leq Y \leq d) = \sum_{a \leq x_i \leq b} \sum_{c \leq y_j \leq d} p(x_i, y_j)\)
+\end{itemize}
+
+\textbf{Densità congiunta continua}: è data da \(f(x, y)\) funzione non negativa per ogni \(x, y \in \mathbb{R}\), tale che \(\int_{-\infty}^{+\infty} \int_{-\infty}^{+\infty} f(x, y) dx dy = 1\). La probabilità dell'evento \(a \leq X \leq b, c \leq Y \leq d\) è data da \(\mathbb{P}(a \leq X \leq b, c \leq Y \leq d) = \int_{a}^{b} \int_{c}^{d} f(x, y) dx dy\). Un vettore aleatorio si dice continuo se esiste una funzione di densità congiunta integrabile.
+
+\section{Indipendenza di variabili aleatorie}
+Due variabili sono indipendenti se la conoscenza del valore di una non fornisce alcuna informazione sul valore dell'altra.
+
+\textbf{Definizione}: \(X\) e \(Y\) sono indipendenti se:
+\[\mathbb{P}(X \in A, Y \in B) = \mathbb{P}(X \in A) \cdot \mathbb{P}(Y \in B) \quad \forall A, B \subseteq \mathbb{R}\] 
+
+Anche detto se due v.a. sono indipendenti, la loro legge congiunta è il prodotto delle loro leggi marginali.
+
+\textbf{Media e Varianza di una combinazione lineare di v.a. non indipendenti}:
+Se \(Z = aX + bY\), allora
+\[\mathbb{E}(Z) = a \mathbb{E}(X) + b \mathbb{E}(Y)\]
+\[Var(Z) = a^2 Var(X) + b^2 Var(Y) + 2ab Cov(X, Y)\]
+
+\textbf{Covarianza}: si definisce covarianza tra due v.a. \(X\) e \(Y\) come
+\[Cov(X, Y) = \mathbb{E}[(X - \mathbb{E}(X))(Y - \mathbb{E}(Y))] = \mathbb{E}(XY) - \mathbb{E}(X)\mathbb{E}(Y)\]
+
+Se due v.a. sono indipendenti, allora la loro covarianza è nulla: \(Cov(X, Y) = 0\). Tuttavia, la condizione inversa non è vera: esistono v.a. non indipendenti con covarianza nulla; infatti la covarianza è indice della dipendenza lineare tra due v.a.. 
+
+\textbf{Correlazione}: si definisce correlazione tra due v.a. \(X\) e \(Y\) come
+\[\rho_{X,Y} = \frac{Cov(X, Y)}{\sqrt{\sigma_X^2 \sigma_Y^2}}\]
+Si noti che \(-1 \leq \rho_{X,Y} \leq 1\)
+
+\section{Teoremi limite}
+
+\textbf{Successione iid} \((X_n)_n\) succesione di variabili aleatorie \textbf{i.i.d.} se:
+\begin{itemize}
+    \item \(X_1, ..., X_n\) hanno la stessa legge;
+    \item \((X_n)_n\) è una succesione di variabili aleatorie indipendenti.
+\end{itemize}
+Quindi hanno tutte stessa media \(\mu\) e stessa varianza \(\sigma^2\).
+
+\subsection{Legge dei Grandi Numeri}
+
+\textbf{Teorema (Legge Grandi Numeri)}
+\((X_n)_n\) successione di v.a. iid, \(\mu\) media. Presa la media campionaria \(\bar{X}_n = \displaystyle\frac{X_1 + ... + X_n}{n}\), essa converge in probabilità a \(\mu\):
+\[\forall \epsilon >0 \ \lim_{n \rightarrow \infty} \mathbb{P}(|\bar{X}_n - \mu| > \epsilon )= 0\] 
+
+Come faccio a sapere che un dado non è truccato? Lo lancio molte volte, guardo la frequenza con cui esce con ogni numero: dovrebbero essere molto simili. Calcolo la media: se viene uguale a 3.5 so che il dado non è truccato (per LGN, la media campionaria tende al valor medio). 
+
+Inoltre, 
+\[Var(\bar{X}_n) = \frac{\sigma^2}{n}\]
+
+Possiamo considerare inoltre la media campionaria standardizzata: 
+\[\bar{Z}_n = \frac{\bar{X}_n - \mu}{\sqrt{Var(\bar{X}_n)}} = \frac{\bar{X}_n - \mu}{\frac{\sigma}{\sqrt{n}}},\]
+che ha media 0 e varianza 1.
+
+\subsection{Teorema Centrale del Limite}
+
+La LGN non ci dice nulla sulla distribuzione di \(\bar{X}_n\), sappiamo solo qualcosa sulla media. Cosa possiamo sapere sulla distribuzione? Il TCL ci dice che qualunque v.a., con \(n\) abbastanza grande, è distribuita come una gaussiana \(N(\mu, \frac{\sigma^2}{n})\)
+
+Se consideriamo la media campionaria standardizzata
+\[\bar{Z}_n = \frac{\bar{X}_n - \mu}{\frac{\sigma}{\sqrt{n}}}\]
+sappiamo che \(\mathbb{E}(\bar{Z}_n) = 0\) e \(Var(\bar{Z}_n) = 1\)
+
+\textbf{Teorema (Centrale del Limite)}
+\({(X_n)}_n\) successione di v.a. iid, \(\mu\) e \(\sigma^2 >0\). Posto
+\[\bar{Z}_n = \frac{\bar{X}_n - \mu}{\frac{\sigma}{\sqrt{n}}}\]
+si ha
+\[ \lim_{n \rightarrow \infty} \mathbb{P}(\bar{Z}_n \leq t) = \lim_{n \to \infty} F_{\bar{Z}_n}(t) = \Phi (t) \qquad \forall t ,\]
+ovvero che \(\bar{Z}_n\) converge in legge ad una normale standard, quando \(n\) tende ad \(\infty\).
+
+Tradizionalmente si prende come soglia \(n \geq 30\) per considerare \(n\) abbastanza grande, funziona bene per distribuzioni simmetriche.
+
+\section{Sigma-algebra e valore atteso condizionato}
+\((\Omega, F, \mathbb{P})\) spazio di probabilità composto da:
+\begin{itemize}
+    \item spazio campionario \(\Omega\): insieme di tutti i possibili esiti
+    \item sigma algebra \(F\)
+    \item misura di probabilità \(\mathbb{P}\)
+\end{itemize}
+
+\textbf{Sigma algebra} se soddisfa le seguenti proprietà:
+\begin{enumerate}
+    \item \(\Omega \in F \)
+    \item \(A \in F \) implica \(A^c \in F\)
+    \item \(A_1, ... \in F\) implica \(\cup_{i=1}^\infty A_i \in F\) (chiusa per unioni numberabili)
+\end{enumerate}
+
+\textbf{Misura di probabilità} se soddisfa le seguenti proprietà:
+\begin{enumerate}
+    \item \(\mathbb{P}(\Omega)=1 \)
+    \item Se \(A_1, A_2, ... \) disgiunti (\(A_1 \cap A_j = \emptyset \) per \(i \neq j\)) allora \(... \cup_{i=1}^\infty A_i \in F\)
+\end{enumerate}
+
+
+\subsection{Sigma-algebra}
+Consideriamo una \(\sigma\)-algebra \textbf{banale}: \(F_1 = \{\emptyset, \Omega\}\). 
+
+Altri \textbf{esempi}: \(F_2 = \{\emptyset, A, A^C, \Omega\}\), \(F_3 = P(\Omega)\) insieme delle parti di omega. 
+
+\textbf{Partizione} \(\alpha := \{A_1, A_2, ..., A_n\}\) di \(\Omega\), ovvero sottoinsiemi a due a due disgiunti, se interseco tutti ho lo spazio campionario.
+
+\textbf{Sigma-algebra generata da una partizione} è la collezione di eventi della partizione, a cui aggiungo \(\emptyset\) e tutte le possibili unioni degli elementi della partizione considerata.
+
+\textbf{Sigma-algebra generata da una variabile aleatoria}:
+consideriamo \(X: \Omega \to \mathbb{R}\) v.a.. Con \(\Omega\) finito, \(X\) assume al più un numero finito di valori. Considero la controimmagine \(X^{-1}(x)\), che chiamo insieme di livello. Queste controimmagini \(A_n = X^{-1}(x_n)\), mi fanno una partizione \(\{A_1, ..., A_n\}\). La chiamo partizione generata da \(X\), \(\alpha(X)\). Se a questa procediamo come precedentemente visto, creiamo \(\sigma(X)\) sigma-algebra generata dalla partizione di \(X.\) 
+
+\textbf{Proposizione}: sia \(\Omega\) finito, coppia di v.a. \(X, Y: \Omega \to \mathbb{R}\). Le seguenti affermazioni sono equivalenti:
+\begin{enumerate}
+    \item \(\sigma(Y) \in \sigma(X)\)
+    \item ogni insieme di livello di \(Y\) è unione di insiemi di livello di \(X\);
+    \item esiste una funzione \(g: \mathbb{R} \to \mathbb{R}\) tale che \(Y = g(X)\).
+\end{enumerate}
+
+\textbf{Misurabilità}: una v.a. \(Y\) è detta \(G\)-misurabile se \(\sigma(Y) \subseteq G\), con \(G\) sigma algebra. 
+
+Se una v.a. \(Z\) è misurabile rispetto a \(\sigma(X)\), allora esiste una funzione \(g: \mathbb{R} \to \mathbb{R}\) tale che \(Z = g(X)\). Le due affermazioni sono equivalenti.
+
+\subsection{Valore atteso condizionato}
+
+Abbiamo v.a. \(Z\), vogliamo trovare la migliore approssimazione di \(Z\) secondo le informazioni che abbiamo grazie a \(G\). 
+
+Trovare \(\hat{Y}\) s.t.
+\begin{enumerate}
+    \item \(\hat{Y}\) è \(G\) misurabile;
+    \item \(\forall\) v.a. \(Y(X)\), \(\mathbb{E}(Z - \hat{Y})^2 \leq \mathbb{E}(Z - Y)^2\) 
+\end{enumerate}
+
+\(X\) prezzo di un titolo, \(G\) insieme di informazioni disponibili.
+Introduciamo \(\mathbb{E}[X|G]\), valore atteso di \(X\) condizionato a \(G\).
+
+Esiste una sola v.a. \(G\) misurabile, con \(\{A_1, ... A_N\}\) partizione di \(\Omega\) che genera \(G\) t.c.
+\[\hat{Y}(\omega) = \frac{1}{P(A_i)} \sum_{\omega' \in A_i}Z(\omega')P(\omega') = \mathbb{E}(Z|G)\]
+\(\hat{Y}\) valore atteso condizionato, che si indica con \(\mathbb{E}[Z|G]\), ed è l'unica v.a. \(G\)-misurabile che soddisfa \(\forall \) G \(\in G\) \[\mathbb{E}[Z I_G] = \mathbb{E}[\hat{Y} I_G]\]
+
+\textbf{Proprietà} del valore atteso condizionato:
+\begin{enumerate}
+    \item lineare
+    \item \(\mathbb{E}(\mathbb{E}[Z|G]) = \mathbb{E}(Z)\)
+    \item se è indipendente dal suo condizionamento, allora il valore atteso condizionato sarà uguale al valore atteso
+    \item se \(Z\) è \(G\)-misurabile, allora \(\mathbb{E}[Z|G] = Z\)
+    \item se \(Z\) è \(G\)-misurabile e \(ZY\) valore atteso finito , allora \(\mathbb{E}[ZY|G] = Z \mathbb{E}[Y|G]\)
+    \item se \(G_1 \subseteq G_2\) sono due sigma-algebre, allora \(\mathbb{E}[\mathbb{E}[Z|G_2]|G_1] = \mathbb{E}[Z|G_1]\)
+\end{enumerate}
+
+\section{Processi stocastici e martingale a tempo discreto}
+
+Generalizzare il concetto di v.a. per descrivere fenomeni aleatori che hanno un'evoluzione nel tempo. 
+
+\textbf{Processo stocastico a tempo discreto}: una sequenza di v.a. che dipendono da un parametro
+\[(X_n)_{n \geq 0} = (X_0, X_1, X_2, ...)\]
+dove \(X_n(\omega)\) è un numero reale \(\forall n \geq 0\) e \(\forall \omega \in \Omega\), ovvero il valore di una certa quantità al tempo \(n\) se l'evento elementare \(\omega\) si verifica. Per ogni \(\omega\) fisso, la successione \((X_n(\omega))_{n \geq 0}\) è detta traiettoria del processo stocastico.
+
+La sigma algebra \(F_n\) rappresenta l'insieme di tutte le informazioni disponibili sull'esperimento aleatorio, \(F_n = \sigma (X_1, ..., X_n)\).
+
+\textbf{Filtrazione}: Una famiglia di \(\sigma \) algebre è detta filtrazione se sono contenute una dentro l'altra in sequenza
+\[ (F_n)_{n \geq 0} = (F_0, F_1, F_2, ...)\]
+con \(F_n \subseteq F_{n+1} \subseteq F\) per ogni \(n \geq 0\).
+
+\textbf{Processo adattato}: un processo stocastico \((X_n)_{n \geq 0}\) è detto adattato alla filtrazione \((F_n)_{n \geq 0}\) se \(X_n\) è \(F_n\)-misurabile per ogni \(n \geq 0\).
+
+\subsection{Martingale}
+
+\textbf{Martingala}: un processo stocastico \((X_n)_{n \geq 0}\) è detto martingala se:
+\begin{enumerate}
+    \item è adattato alla filtrazione \((F_n)_{n \geq 0}\)
+    \item \(\mathbb{E}[|X_n|] < +\infty\) per ogni \(n \geq 0\)
+    \item \(\mathbb{E}[X_{n+1}|F_n] = X_n\) per ogni \(n \geq 0\)
+\end{enumerate}
+Possiamo interpretare l'ultima proprietà come data l'informazione fino al tempo \(n\), la migliore previsione del valore futuro \(X_{n+1}\) è il valore corrente \(X_n\). 
+
+\subsection{Passeggiata aleatoria simmetrica monodimensionale}
+
+\textbf{Definizione}: una passeggiata aleatoria simmetrica monodimensionale è un processo stocastico a tempo discreto \((S_n)_{n \geq 0}\) definito come
+\[S_0 = 0 \\
+S_n = S_0 + \sum_{k=1}^{n} D_k\]
+
+dove \((D_k)_{k \geq 1}\) è una successione di v.a. i.i.d. tali che
+\[\mathbb{P}(D_k = 1) = \mathbb{P}(D_k = -1) = \frac{1}{2}\]
+Ovvero, ad ogni passo, la passeggiata si muove di un'unità verso destra o verso sinistra con uguale probabilità.
+
+Se sono dati \(X_0, D_1, D_2, ...\) indipendenti e tali che \(D_i\) abbiano valore atteso nullo, allora il processo stocastico definito come
+\[X_n = X_0 + \sum_{k=1}^{n} D_k\]
+è una martingala. In particolare, la passeggiata aleatoria simmetrica monodimensionale è una martingala.
+
+\subsection{Martingale and Co}
+
+Possiamo considerare le \textbf{differenze di martingala}: 
+\[D_{n+1} = X_{n+1} - X_n\]
+
+Quindi, la definizione di martingala può essere riscritta come:
+\[\mathbb{E}[D_{n+1}|F_n] = 0\]
+dove possiamo interpretare che gli incrementi \(D_n\) del processo tra i tempi \(n\) e \(n+1\) hanno valore atteso nullo, dato il passato del processo fino al tempo \(n\) (ovvero condizionati all'informazione disponibile al tempo \(n\)).
+
+Possiamo osservare che i processi \(X_0, X_1, X_2, ...\) e \(X_0, D_1, D_2, ...\) generano la stessa filtrazione.
+
+\textbf{Trasformata di martingala}: data una martinagala \((X_n)_{n \geq 0}\) e un processo \((C_n)_{n \geq 1}\) limitato (minore di una costante) e prevedibile (misurabile secondo la filtrazione), il processo \((Z_n)_{n \geq 0}\) definito da
+\[Z_0 = 0 \\
+Z_n = \sum_{k=1}^{n} C_k (X_k - X_{k-1}) = \sum_{k=1}^{n} C_k (D_k)\]
+è detto trasformata di martingala di \((X_n)_{n \geq 0}\) secondo \((C_n)_{n \geq 1}\).
+
+\(Z_n\) è l'integrale stocastico discreto di un processo prevedibile \(C_n\) rispetto alla martingala \(X_n\), ed è anch'esso una martingala.
+
+\textbf{Tempo aleatorio}: variabile aleatoria che assume valori interi non negativi o infinito. Può indicare il momento in cui capita un evento non prevedibile con certezza. 
+
+\textbf{Tempi d'arresto}: una variabile aleatoria \(T\) è detta tempo d'arresto rispetto alla filtrazione \((F_n)_{n \geq 0}\) se per ogni \(n \geq 0\), l'evento \(\{T = n\} \in F_n\). In tal caso la strategia \(C_n = \mathbb{1}_{n \leq T}\) è prevedibile. 
+
+Chiamando \((Z_n)_{n \geq 0}\) la trasformata di martingala di \((X_n)_{n \geq 0}\) risulta \(X_{n T} = X_0 + Z_n\).
+La trasformata di una martingala è ancora una martinagala: quindi \((X_{n T})_{n \geq 0}\) è una martingala.
+
+\textbf{Teorema di arresto opzionale}: Sia \((X_n)_{n \geq 0}\) una martingala e \(T\) un tempo d'arresto, allora l'uguaglianza \(\mathbb{E}[X_T] = \mathbb{E}[X_0]\) vale sotto certe condizioni:
+\begin{itemize}
+    \item \(T \leq K\) (costante); 
+    \item \(T < \infty\) e \(|X_n| \leq K\);
+    \item \(T < \infty\) e \(|X_{n T}| \leq K\):
+    \item \(\mathbb{E}[T] < +\infty\) e esiste una costante \(K\) tale che \(\mathbb{E}[|X_{n+1} - X_n| | F_n] \leq K\) per ogni \(n \geq 0\).
+\end{itemize}
+
+\textbf{Probabilità di rovina (o successo)}
+
+\section{Processi stocastici e martingale a tempo continuo}
+
+\subsection{Processi stocastici a tempo continuo}
+
+\textbf{Definizione}: un processo stocastico a tempo continuo è una famiglia di v.a. \((X_t)_{t \geq 0}\). 
+
+\textbf{Filtrazione a tempo continuo}: una famiglia di \(\sigma\)-algebre \((F_t)_{t \geq 0}\) tale che \(F_s \subseteq F_t\) per ogni \(0 \leq s \leq t\).
+\[F_x = \sigma(X_s, s \in [0, t])\]
+
+\textbf{Processo adattato a tempo continuo}: un processo stocastico \((X_t)_{t \geq 0}\) è detto adattato alla filtrazione \((F_t)_{t \geq 0}\) se \(X_t\) è \(F_t\)-misurabile per ogni \(t \geq 0\).
+
+\textbf{Incrementi}: un processo stocastico \((X_t)_{t \geq 0}\) è detto ad incrementi stazionari se la distribuzione di \(X_{t+s} - X_s\) non dipende da \(s\), ovvero gli incrementi del processo hanno la stessa distribuzione per ogni intervallo di tempo della stessa lunghezza; è detto ad incrementi indipendenti se per ogni \(0 \leq t_0 < t_1 < ... < t_n\), le v.a. \(X_{t_1} - X_{t_0}, X_{t_2} - X_{t_1}, ..., X_{t_n} - X_{t_{n-1}}\) sono indipendenti.
+
+\subsection{Processo di Poisson}
+In un certo lasso di tempo, si manifestano degli accadimenti, chiamati arrivi. Sia \(N_t\) il numero di arrivi fino al tempo \(t\).
+
+\textbf{Definizione}: un processo di Poisson con tasso \(\lambda > 0\) è un processo stocastico \((N_t)_{t \geq 0}\) che soddisfa le seguenti proprietà:
+\begin{enumerate}
+    \item \(N_0 = 0\);
+    \item il numero di arrivi in intervalli disgiunti di tempo sono indipendenti (ovvero il processo ha incrementi indipendenti);
+    \item il numero di arrivi in un intervallo di tempo dipende solo dalla sua lunghezza e non dalla sua posizione (ovvero il processo ha incrementi stazionari);
+    \item per \(h \to 0\), \(\frac{P(N_h = 1)}{h} = \lambda\) e \(\frac{P(N_h \geq 2)}{h} = 0\); ovvero se consideriamo un intervallo di tempo molto piccolo vi è una probabilità \(h \lambda\) che si verifichi un solo arrivo e probabilità nulla che se ne verifichino due o più.
+\end{enumerate}
+
+Il numero di arrivi che si verificano in un intervallo di tempo di lunghezza \(t\) segue una distribuzione di Poisson con parametro \(\lambda t\):
+\[P(N_t = k) = \frac{(\lambda t)^k e^{-\lambda t}}{k!} \quad \text{per } k = 0, 1, 2, ...\]
+
+Se prendiamo \(S_1\), istante di tempo in cui si realizza il primo arrivo, allora \(S_1\) è una v.a. esponenziale con parametro \(\lambda\):
+\[P(S_1 \leq t) = 1 - e^{-\lambda t} \quad \text{per } t \geq 0\]
+
+I tempi \(S_n\) che separano gli arrivi di un processo di Poisson di intensità \(\lambda\) sono una successione di v.a. esponenziali di intensità \(\lambda\) e tra loro indipendenti. 
+
+Possiamo definire anche un processo di Poisson come la somma di variabili aleatorie esponenziali indipendenti. Prendiamo una sequenza di tempi \((T_n)_{n \geq 1}\) con 
+\[ T_1=S_1; \quad T_n = S_1 + ... + S_n \]
+quindi il processo stocastico \((N_t)_{t \geq 0}\) definito come
+\[N_t = \sum_{n \geq 1} \mathbb{1}_{T_n \leq t}\]
+è un processo di Poisson con tasso \(\lambda\).
+
+Da questa definizione notiamo che il processo di Poisson ha delle traiettorie che che sono funzioni di puro salto, costanti e che compiono un salto verso l'alto di 1 al tempo aleatorio \(T_n\).
+
+\textbf{Definizione}: un processo stocastico \((N_t)_{t \geq 0}\) è detto processo di Poisson di tasso \(\lambda\) se
+\begin{itemize}
+    \item \(N_0 = 0\);
+    \item è un processo a incrementi stazionari e indipendenti;
+    \item per \(0 \leq s \leq t\) la variabile \(N_t - N_s\) ha legge \(Poisson(\lambda(t-s))\).
+\end{itemize}
+
+\subsection{moto Browniano}
+
+Un processo stocastico \((B_t)_{t \geq 0}\) è detto moto Browniano se:
+\begin{enumerate}
+    \item \(B_0 = 0\);
+    \item ha incrementi indipendenti;
+    \item ha incrementi stazionari;
+    \item per \(0 \leq s \leq t\), la v.a. \(B_t - B_s\) è distribuita come una normale \(N(0, t-s)\);
+    \item le traiettorie di \(B_t\) sono continue.
+\end{enumerate}
+
+Possiamo ricavare che \(\frac{(B_t - B_s)}{\sqrt{t-s}} \sim N(0,1)\), quindi \(B_t - B_0 = B_T \sim N(0, 1)\).
+
+
+\subsection{Martingale a tempo continuo}
+
+
+
+
+
+
+
+
+
+
+% ------------------------------------------------------------------------------
+
+\newpage
+
+
+
+\section{Statistical Learning}
+Partiamo da un problema reale che vogliamo risolvere
+Esperimento: porzione di realtà che osserviamo sotto condizioni controllate. Se aleatori, l'output è casuale
+
+
+Lancio un dato tante volte e contare quante volte succede quello che mi interessa. Calcolare quelle che sono chiamate frequenze relative campionarie
+
+Data (information) \(\rightarrow\) Model (Knowledge) 
+
+Distorsione: quando il mio campione non è rappresentativo della popolazione.
+
+Calcolo Monte Carlo ci permette di fare con computer simulazioni per calcolare la probabilità di un evento, non più esperimenti fisici/ reali. Dai modelli si passa agli algoritmi: emulare eventi passati
+
+\medskip
+
+La statistica può essere divisa in tre parti:
+\begin{enumerate}
+    \item Descrittiva: descrivere i dati, calcolare le frequenze relative, medie, varianze, ecc.
+    \item Inferenziale: fare inferenze sulla popolazione a partire da un campione, calcolare intervalli di confidenza, testare ipotesi.
+    \item Predittiva: costruire modelli per fare previsioni su eventi futuri, come la regressione, le reti neurali, ecc.
+\end{enumerate}
+
+\subsection{Statistica descrittiva}
+
+Campione: insieme di tutti i risultati osservati
+
+Sample size \(N\) number of data points
+
+Dimensionality \(P\) number of observed features for each sample units (Dimensionality of the space which data points are embedded into)
+
+Supervised Learning: enfasi sulla previsione. una o più variabili target (dipendenti) e una o più variabili indipendenti (features).
+
+Unsupervised Learning: cercare strutture nei dati senza una variabile target. Esempi: clustering, riduzione della dimensionalità.
+
+Tipi di dati:
+\begin{enumerate}
+    \item numerici o quantitativi
+    \item categorici o qualitativi
+    \item ordinali: categorie con un ordine naturale o indotto
+    \item nominali: categorie senza un ordine naturale
+\end{enumerate}
+
+Le variabili numeriche possono essere discrete o continue. Le variabili categoriche possono essere binarie (due categorie) o polidimensionali (più di due categorie).
+
+guardo una variabile sola \(\rightarrow\) statistica univariata
+
+\subsection{Indici per dati quantitativi}
+Indici di posizione: dicono dov'è posizionata la nostra nuvola di punti lungo l'asse reale. Dove possiamo trovare i nostri punti
+
+Media campionaria: \(\bar{x} = \frac{1}{n} \sum_{1}^{n} x_i\) 
+
+Indici di dispersione: dicono quanto è dispersa la nostra nuvola di punti intorno alla media. Quanto sono lontani dalla media
+
+Varianza campionaria: \(s^2 = \frac{1}{n-1} \sum_{i=1}^{n} (x_i - \bar{x})^2\)
+
+Deviazione standard campionaria: \(s = \sqrt{s^2}\)
+
+Indici robusti: indici poco sensibili rispetto alla presenza di dati anomali (outliers)
+
+Indici di posizione robusti
+
+Mediana: il valore che divide in due parti uguali la distribuzione dei dati. Se \(n\) è dispari, la mediana è il valore centrale. Se \(n\) è pari, la mediana è la media dei due valori centrali. é robusto perchè non è influenzato da outliers, cambia poco se sposto uno o due valori (basta che rimanga dallo stesso lato rispetto alla mediana, non importa quanto lontano, e non ha effetto sulla mediana)
+
+
+Indici di dispersione robusti
+
+Intervallo interquartile (IQR): la differenza tra il terzo quartile \(Q_3\) e il primo quartile \(Q_1\). \(IQR = Q_3 - Q_1\). Ampiezza dell'intervallo che contiene il 50\% centrale dei dati
+
+\subsection{Indici per dati qualitativi}
+
+frequenze assolute: numero di volte che un valore si presenta nel campione. \(n_g = \sum_{i=1}^{n} \mathbb{I}_{x=c_g} \). Sommano ad \(n\)
+
+frequenze relative: proporzione di volte che un valore si presenta nel campione. Sommano ad \(1\)
+
+Moda: il valore che si presenta più frequentemente nel campione. Se più di un valore ha la stessa frequenza massima, si dice che la distribuzione è multimodale.
+
+Entropia campionaria: entropy \(= - \sum_{g=1}^{G} f_g \log_2 f_g\)
+Minima quando le unità statistiche appartengono tutte alla stessa classe. Massima quando le unità statistiche sono equidistribuite tra le classi. Misura la quantità di informazione contenuta in un campione
+
+\subsection{Indici per dati quantitativi multivariati}
+
+vettore delle medie (posizione)
+
+matrice delle varianze e delle covarianze. covarianza campionaria delle variabili j-esima e i-esima. applicando Cauchy Schwarz, la matrice delle covarianze è sempre compresa tra le due deviazioni standard 
+
+Tabella di contingenza: tabella che mostra la frequenza di ogni combinazione di due o più variabili categoriche. Le righe rappresentano le categorie della prima variabile, le colonne rappresentano le categorie della seconda variabile.
+
+frequenze relative congiunte: proporzione di unità statistiche che appartengono a una certa combinazione di categorie. Sommano ad \(1\)
+
+Indici di dipendenza: dalla tabella di contingenza possiamo vedere se le due variabili sono indipendenti o dipendenti, in quanto se due eventi sono indipendenti la loro probabilità congiunta è il prodotto delle loro probabilità marginali.
+
+\section{Statistica inferenziale}
+
+misura di probabilità: funzione che associa a ogni unità statistica un valore numerico. La variabile aleatoria può essere discreta o continua, a seconda del tipo di dati.
+
+funzione di densità di probabilità: funzione che associa ad ogni esito una probabilità. 
+
+
+proprietà della funzione di ripartizione \(F(x)\):
+\begin{enumerate}
+    \item monotonia
+    \item \(F(-\infty) = 0\)
+    \item \(F(+\infty) = 1\)
+    \item \(F(x)\) è continua da destra
+\end{enumerate}
+
+quando conosco la funzione di ripartizione, so tutte le probabilità degli eventi che mi interessano. La funzione di ripartizione è una funzione crescente, continua e limitata tra 0 e 1.
+
+\(x_1, x_2, ..., x_n \rightarrow x \sim F \)
+
+variabili aleatorie normali: densità di probabilità su \(\mathbb{R}\) con media \(\mu\) e varianza \(\sigma^2\), a forma di campana. La funzione di ripartizione è data da:
+\[
+F(x) = \frac{1}{2} \left( 1 + \text{exp} \left( \frac{x - \mu}{\sigma \sqrt{2}} \right) \right)
+\] 
+
+media (discreta e continua):
+\[E(x) = \mu = \sum_{x \in \Omega} x p(x) = \int_{\Omega} x f(x) dx\]
+
+varianza (discreta e continua):
+\[Var(x) = \sigma^2 = E(x^2) - E(x)^2 = \sum_{x \in \Omega} (x - \mu)^2 p(x) = \int_{\Omega} (x - \mu)^2 f(x) dx\]
+
+\subsection{Gaussiane}
+
+\(X \sim N(\mu, \sigma^2)\)
+
+legge dei grandi numeri: se variabili aleatorie sono iid e media e varianza sono finite, la media campionaria converge alla media della popolazione quando il numero di osservazioni tende all'infinito. \(P( \bar X \rightarrow \mu) = 1\)
+
+teorema del limite centrale (TCL): se variabili aleatorie sono iid e media e varianza sono finite, se standardizzo la media campionaria, tende a una distribuzione normale quando il numero di osservazioni tende all'infinito, indipendentemente dalla distribuzione originale.
+
+\[ \frac{\bar x - \mu}{\frac{\sigma}{\sqrt{n}}} \rightarrow N(0, 1) \]
+
+
+\(E(\bar X) = \mu\), \(var(\bar x ) = \frac{\sigma^2}{n}\)
+
+\subsection{Bernoulli}
+
+variabile aleatoria Bernoulli: ha due possibili esiti, successo (1) o insuccesso (0), con probabilità \(p\) e \(1-p\) rispettivamente. La media è \(E(X) = p\ \in (0,1) \) e la varianza è \(Var(X) = p(1-p) \in (0, 1/4]\).
+La distribuzione di Bernoulli è una distribuzione discreta, quindi la funzione di probabilità è data da:
+\[ P(X = x) = p^x (1-p)^{1-x} \quad \text{per } x \in \{0, 1\} \]
+La distribuzione di Bernoulli è un caso particolare della distribuzione binomiale, che conta il numero di successi in \(n\) prove indipendenti.
+
+
+\subsection{Binomiale}
+
+\(X \sim B(n, p)\)
+
+variabile aleatoria binomiale: conta il numero di successi in \(n\) prove indipendenti, ognuna con probabilità di successo \(p\). La media è \(E(X) = np\) e la varianza è \(Var(X) = np(1-p)\).
+
+\section{Statistica Parametrica}
+Assumiamo che le variabili aleatorie siano sempre indicipendenti e identicamente distribuite (iid), cioè che siano estratte dalla stessa popolazione e che non siano correlate tra loro.
+
+Facciamo inferenza sui parametri del modello probabilistico
+
+stimiamo \(\hat{\theta}\), stima puntuale (\(\in \mathbb{R}\)!)
+Ci sono altre stime: stima intervallare, test d'ipotesi
+
+stimatore puntuale: singolo valore numerico che rappresenta la stima del parametro. Esempio: media campionaria, varianza campionaria.
+stimatore intervallare: intervallo di valori che rappresenta la stima del parametro con un certo livello di confidenza. Esempio: intervallo di confidenza per la media, intervallo di confidenza per la varianza.
+test d'ipotesi: procedura per verificare se un'ipotesi sulla popolazione è vera o falsa, basata sui dati campionari. Esempio: test t per la media, test chi-quadro per la varianza.
+
+\subsection{Stimatori puntuali}
+Il tema vero è: come scelgo il giusto stimatore?
+
+errore di stima \(\hat{\theta} - \theta\), misura teorica, non calcolabile. Positivo se sovrastimato, negativo se sottostimato. Per N grande, la distribuzione dello stimatore è approssimativamente normale, quindi possiamo calcolare la probabilità di errore.
+
+\[E[(\hat{\theta} - \theta)^2]\]
+
+MSE (errore quadratico medio): misura la qualità dello stimatore, 
+
+\(E[(\hat{\theta } - \theta)^2] = E[(\hat{\theta} - E(\hat{\theta}))^2] + (E(\hat{\theta})-\theta)^2 \)
+
+\(MSE(\hat{\theta}) = var(\hat{\theta}) + bias^2(\hat{\theta})\)
+
+sembra che dipenda da \(\theta\), e quindi non possa essere calcolato. Spesso, però, possiamo calcolare il bias e la varianza dello stimatore, e quindi calcolare il MSE, perchè non dipende davvero da \(\theta\). Misura "tipicamente" quanto sbaglia il nostro metodo
+
+\[\bar{X} \sim N(\mu, \frac{\sigma^2}{n})\]
+
+\(mse(\bar{X}) = var(\bar{X}) + bias^2(\bar{X}) = \frac{\sigma^2}{n} + 0\)
+
+La media campionaria è uno stimatore non distorto
+
+
+Caso bernulliano: \(\hat{p} = \frac{1}{n} \sum_{i=1}^{n} X_i\)
+\(E(\hat{p}) = p\), \(var(\hat{p}) = \frac{p(1-p)}{n}\)
+
+\(\hat{p} = \bar{X}\)
+
+\(mse(\bar{X}) = var(\bar{x}) + bias^2(\bar{x}) = \frac{p(1-p)}{n} + (p-p)^2 = \frac{p(1-p)}{n}\)
+
+
+\subsection{Massima verosimiglianza}
+
+Voglio stimare il parametro della Bernoulli (lancio una moneta 100 volte, voglio sapere quante volte esce testa)
+
+\(X_1, X_2, ..., X_n \sim Bern(p)\) = \(x = 1\) per \(p\) e \(x = 0\) per \(1-p\)
+
+Qual è la probabilità di ottenere quel campione?
+
+\(L(p) = P(X_1 = x_1, X_2 = x_2, ..., X_n = x_n | p) = \prod_{i=1}^{n} p^{x_i} (1-p)^{1-x_i} = p^{\sum x_i} (1-p)^{n - \sum x_i}\)
+
+questa è la funzione di verosimiglianza (likelihood), che dipende dal parametro \(p\) e dai dati osservati \(x_i\).
+
+Cioè se ho la sequenza \(1 0 1 1 0 0 1 0 0 1\), la sua probabilità sarà \(p^5 (1-p)^5\). se questo numero è grande, significa che il campione è molto probabile, se è piccolo, significa che il campione è poco probabile.
+
+Voglio trovare il valore di \(p\) che massimizza la verosimiglianza, cioè che rende più probabile il campione osservato.
+\(\hat{p}_{MLE} = argmax_{p \in (0,1)} L(p)\)
+
+Possiamo considerare anche la log likelihood, che è più facile da derivare e massimizzare:
+\(\ell(p) = \log L(p) = \sum_{i=1}^{n} [x_i \log p + (1-x_i) \log (1-p)] = (\sum x_i) \log p + (n - \sum x_i) \log (1-p)\)
+Derivando e ponendo a zero, otteniamo:
+\(\frac{d\ell(p)}{dp} = \frac{\sum x_i}{p} - \frac{n - \sum x_i}{1-p} = 0\)
+da cui segue che:
+\(\hat{p}_{MLE} = \frac{\sum x_i}{n} = \bar{X}\)
+
+Per \(n\) grande, gli stimatori di massima verosimiglianza sono asintoticamente normali, non distorti (bias che tende a zero) e efficienti (varianza va al valore minimo), quindi sono i migliori che possiamo avere. Se la numerosità è bassa (ho pochi dati oppure la dimensionalità è molto grande - dati larghi - e n non così tanto), non è detto. 
+
+
+
+Sapere la distribuzione dell'errore di stima ci permette di costruire intervalli di confidenza e testare ipotesi sui parametri.
+
+
+\subsection{Stima intervallare}
+\(x_1, x_2, ... x_n \sim F_{\theta}\), \(\theta = ?\)
+
+\(x_1, x_2, ..., x_n \longrightarrow (\hat{\theta}_L, \hat{\theta}_U)\)
+
+criteri che utilizziamo per dire che l'intervallo è buono:
+\begin{enumerate}
+    \item confidenza, ovvero probabilità che l'intervallo contenga il vero parametro \(\theta\), \(1-  \alpha = P(\theta \in (\hat{\theta}_L, \hat{\theta}_U) )\)
+    \item errore di stima, ovvero ampiezza dell'intervallo, \(e = |\hat{\theta}_U - \hat{\theta}_L|\) (anche semi stima)
+\end{enumerate}
+
+Questi criteri vanno insieme, perchè se voglio un intervallo più stretto, devo accettare una confidenza più bassa, e viceversa.
+
+Raro scegliere meno di 90\% di confidenza, perchè si rischia di non includere il vero parametro nell'intervallo. Più comune scegliere 95\% o 99\% di confidenza, se l'applicazione è molto importante scelgo 99.9\% di confidenza (uno su mille).
+
+\subsubsection{Intervallo Z}
+
+\(X_1, X_2, ..., X_n \sim N(\mu, \sigma^2)\), \(\sigma^2\) noto, iid. \(\mu = \theta\). voglio costruire una stima intervallare della media \(\mu\)
+
+scelgo uno stimatore puntuale, buono: media campionaria \(\hat{\theta} = \bar{X}\) 
+\(E(\bar{X}) = \mu\), \(var(\bar{X}) = \frac{\sigma^2}{n}\)
+\(\bar{X} \sim N(\mu, \frac{\sigma^2}{n})\)
+
+pivotalizzazione dello stimatore puntuale. pivot (o quantità pivotale) quantità aleatoria (per calcolarla dovrei conoscere il parametro) che ha una distribuzione nota che non dipende da parametri incogniti. per esempio \(\frac{\bar{X} - \mu}{\sigma / \sqrt{n}} \sim N(0,1) = Z\) (Z errore di stima standardizzato)
+
+intervalli interquartili di copertura \(1 - \alpha\) della distribuzione del pivot
+
+\(P(-z_{\alpha/2} \leq Z \leq z_{\alpha/2}) = 1 - \alpha\) 
+
+\(P(-z_{\alpha/2} \leq \frac{\bar{X} - \mu}{\sigma / \sqrt{n}} \leq z_{\alpha/2}) = 1 - \alpha\)
+
+\(P(\bar{X} - z_{\alpha/2} \frac{\sigma}{\sqrt{n}} \leq \mu \leq \bar{X} + z_{\alpha/2} \frac{\sigma}{\sqrt{n}}) = 1 - \alpha\)
+
+\(z_{\alpha}\) è il quantile della distribuzione normale standard, che si trova nelle tabelle o con R (qnorm(0.975) per 95\% di confidenza)
+
+\(\Rightarrow\) intervallo di confidenza per la media con varianza nota
+\((\hat{\theta}_L, \hat{\theta}_U) = (\bar{X} - z_{\alpha/2} \frac{\sigma}{\sqrt{n}}, \bar{X} + z_{\alpha/2} \frac{\sigma}{\sqrt{n}})\)
+
+
+\subsubsection{Intervalli Z asintotici - caso bernulliano}
+
+intervalli di confidenza asintotici per la probabilità di successo \(p\) di una variabile bernulliana. 
+
+\(X_1, X_2, ..., X_n \sim Bern(p)\), \(p = \theta\)
+
+\(\hat{p} = \bar{X}\), \(E(\hat{p}) = p\), \(var(\hat{p}) = \frac{p(1-p)}{n}\)
+
+z pivot: \(\frac{\hat{p} - p}{\sqrt{\frac{p(1-p)}{n}}} \sim N(0,1)\) per \(n\) grande, asintoticamente per il TCL (convergenza in distribuzione)
+
+intervallo di confidenza asintotico per \(p\):
+\((\hat{\theta}_L, \hat{\theta}_U) = (\hat{p} - z_{\alpha/2} \sqrt{\frac{\hat{p}(1-\hat{p})}{n}}, \hat{p} + z_{\alpha/2} \sqrt{\frac{\hat{p}(1-\hat{p})}{n}})\)
+utilizziamo lo stesso stimatore sia per la media che per la deviazione standard, per cui \(p\) è sostituito da \(\hat{p}\) nella deviazione standard
+
+condizioni per cui l'intervallo è valido (linee guida applicative, no teoremi matematici dietro): \(n\) grande, \(np > 5\), \(n(1-p) > 5\). non devo essere in scenari estremi con poche croci o poche teste
+
+
+\subsubsection{Intervalli t di Student}
+
+\(X_1, X_2, ..., X_n \sim N(\mu, \sigma^2)\), \(\sigma^2\) non nota, iid. \(\mu = \theta\). voglio costruire una stima intervallare della media \(\mu\)
+
+scelgo uno stimatore puntuale: media campionaria \(\hat{\theta} = \bar{X}\)
+
+quantità pivotale: \( t = \frac{\bar{X} - \mu}{S / \sqrt{n}} \sim t_{n-1}\) (t di Student con \(n-1\) gradi di libertà), dove \(S\) è la deviazione standard campionaria, che stima la deviazione standard della popolazione \(\sigma\), \(S^2 = \frac{1}{n-1} \sum_{i=1}^{n} (X_i - \bar{X})^2\)
+
+la famiglia delle distribuzioni t di Student dipende da un parametro, i gradi di libertà \(df\). Per \(df\) grande, la distribuzione t si avvicina alla distribuzione normale standard. Per \(df\) piccolo, la distribuzione t ha code più pesanti della normale, quindi intervalli di confidenza più ampi.
+
+intervalli interquartili di copertura \(1 - \alpha\) della distribuzione del pivot
+
+\(P(-t_{\alpha/2, n-1} \leq t \leq t_{\alpha/2, n-1}) = 1 - \alpha\)
+
+\(P(-t_{\alpha/2, n-1} \leq \frac{\bar{X} - \mu}{S / \sqrt{n}} \leq t_{\alpha/2, n-1}) = 1 - \alpha\)
+
+IC\((1 - \alpha)(\mu) = \bar{x} \pm t_{\frac{\alpha}{2}} (n-1) \frac{s}{\sqrt{n}}\) per la media con varianza sconosciuta 
+
+utili quando numerosità bassa
+
+\subsubsection{intervalli asintotici per la varianza: chi quadro}
+ 
+\(X_1, X_2, ..., X_n \sim N(\mu, \sigma^2)\), \(\mu\) nota o ignota, iid. \(\sigma^2 = \theta\). voglio costruire una stima intervallare della varianza \(\sigma^2\)
+
+scelgo uno stimatore puntuale: varianza campionaria \(\hat{\theta} = S^2 = \frac{1}{n-1} ((x_1-\bar{x}) + .. )^2\)
+
+quantità pivotale: \(\frac{(n-1)S^2}{\sigma^2} \sim \chi^2_{n-1}\) (chi quadro con \(n-1\) gradi di libertà)
+
+intervalli interquartili di copertura \(1 - \alpha\) della distribuzione del pivot
+\(P(\chi^2_{\alpha/2, n-1} \leq \frac{(n-1)S^2}{\sigma^2} \leq \chi^2_{1-\alpha/2, n-1}) = 1 - \alpha\) \textcolor{blue}{controllare dove va alpha e 1-alpha: sono al contrario}
+
+\(P(\frac{(n-1)S^2}{\chi^2_{1-\alpha/2, n-1}} \leq \sigma^2 \leq \frac{(n-1)S^2}{\chi^2_{\alpha/2, n-1}}) = 1 - \alpha\)
+
+\subsubsection{Intervalli unilaterali}
+
+posso spostare la chi quadro tutta da un lato: quindi tra - infinito e \(\alpha\). viene un intervallo asimmetrico, perchè la chi quadro non è simmetrica, dove da un lato ho \(\pm \infty\). quindi parliamo di estremo superiore od inferiore dell'intervallo di stima
+
+prendo la media campionaria come stimatore, \(\bar{x}\)
+
+\( z  = \frac{\bar{X} - \mu}{\sigma / \sqrt{n}} \sim N(0,1)\)
+
+\(P(-z_{\alpha} \leq z \leq \infty) = 1 - \alpha\). la seconda parte è sempre verificata
+
+\(\mu < \bar{x} + z_{\alpha} \frac{\sigma}{\sqrt{n}} \) superiore
+
+\( \mu > \bar{x} - z_{\alpha} \frac{\sigma}{\sqrt{n}} \) inferiore
+
+
+scegliere intervalli unilateri o bilateri dipende dall'applicazione. Se voglio essere sicuro che un parametro non superi un certo valore, scelgo un intervallo unilatero superiore. Se voglio essere sicuro che un parametro non scenda sotto un certo valore, scelgo un intervallo unilatero inferiore. Se voglio essere sicuro che un parametro sia compreso tra due valori, scelgo un intervallo bilatero.
+
+
+\subsection{Test d'ipotesi}
+
+Facciamo un'ipotesi sul valore del parametro. Quando abbiamo delle misurazioni, sono abbastanza vicine al valore ipotizzato?
+
+\(H_0: \theta = \theta_0\) ipotesi nulla (valore ipotizzato)
+
+\(H_1: \theta \neq \theta_0\) ipotesi alternativa (valore diverso da quello ipotizzato)
+
+
+Utilizziamo l'MSE dello stimatore. sapere quanto la nostra stima è vicina al valore ipotizzato; se l'errore è troppo grande, rifiutiamo l'ipotesi nulla.
+
+L'MSE dipende tipicamente dalla varianza e dalla numerosità campionaria: sono questi che quindi ci aiutano nello scegliere se accettare o rifiutare l'ipotesi nulla.
+
+\(x_1, x_2, ... x_n \sim iid \ F_{\theta}\)
+
+ipotesi nulla \(H_0: \theta = \theta_0\)
+l'ipotesi che noi pensiamo vera in assenza di dati
+
+ipotesi alternativa \(H_1: \theta \neq \theta_0\) (bilaterale)
+
+partiamo sempre da uno scenario in cui \(H_0\) la crediamo vera; poi raccogliamo i dati e vediamo se sono compatibili con \(H_0\) o no, se sono troppo lontani da quello che ci aspettiamo rifiutiamo \(H_0\)
+
+Attenzione: non è che scegliamo tra \(H_0\) e \(H_1\), ma tra rifiutare \(H_0\) o non rifiutare \(H_0\). Possiamo solo dire che i dati sono compatibili con \(H_0\) oppure no; stiamo valutando un'ipotesi.
+
+Abbiamo anche due scenari di errore che possiamo fare:
+\begin{enumerate}
+    \item errore di tipo I: rifiutare \(H_0\) quando è vera. Probabilità di errore di tipo I è \(\alpha\), che scegliamo noi (livello di significatività del test). Tipicamente scegliamo \(\alpha = 0.05\) o \(\alpha = 0.01\).
+    \item errore di tipo II: non rifiutare \(H_0\) quando è falsa. Probabilità di errore di tipo II è \(\beta\), che dipende dalla potenza del test \(1 - \beta\). La potenza del test è la probabilità di rifiutare \(H_0\) quando è falsa, e dipende dalla distanza tra il vero valore del parametro e il valore ipotizzato, dalla varianza dello stimatore e dalla numerosità campionaria.
+\end{enumerate}
+
+Vorrei l'errore del primo (\(\alpha\)) tipo basso e l'errore del secondo (1 - \(\beta\)) tipo alto, ovviamente sono in contrasto
+
+Metafora utile: processo giudiziario; il test è come un giudice che deve decidere se dichiarare colpevole (\(H_1\)) o innocente (\(H_0\)) l'imputato. Nella legge italiana, l'imputato è sempre considerato innocente fino a prova contraria (cioè fino a che non si rifiuta \(H_0\)). Se il giudice dichiara colpevole un innocente, commette un errore di tipo I. Se il giudice dichiara innocente un colpevole, commette un errore di tipo II.
+
+
+\subsubsection{Test Z per la media con varianza nota}
+\(X_1, X_2, ..., X_n \sim N(\mu, \sigma^2)\), \(\sigma^2\) noto, iid. \(\mu = \theta\)
+
+ipotesi nulla \(H_0: \mu = \mu_0\)
+
+ipotesi alternativa \(H_1: \mu \neq \mu_0\) (bilaterale)
+
+significatività e potenza: valori legati a quanto mi interessa fare errore del primo o del secondo tipo. fissiamo la significatività al valore massimo accettabile, dopo calcoliamo la potenza. 
+
+\(\alpha\) del \(10\%\): una volta ogni dieci farò un errore del primo tipo (condanno un innocente)
+
+caso di termometro; ho delle misurazioni di temperatura e voglio sapere se la temperatura media è diversa da un valore ipotizzato (ad esempio 37 gradi). Se la temperatura media è diversa da 37 gradi, potrebbe essere un segno di febbre o di ipotermia. che varianza uso? Se la varianza è nota, uso quella. Se non è nota, uso la deviazione standard campionaria (test t di Student)
+
+scelgo uno stimatore puntuale: media campionaria \(\hat{\theta} = \bar{X}\)
+
+\(E(\bar{X}) = \mu\), \(var(\bar{X}) = \frac{\sigma^2}{n}\)
+
+\(\bar{X} = \frac{1}{n} \sum_{i=1}^{n} X_i\)
+
+prendo \(\bar{X} - \mu_0\); differenza tra stima e valore ipotizzato. Che distribuzione ha questa quantità? \(E(\bar{X} - \mu_0) = \mu - \mu_0\), \(var(\bar{X} - \mu_0) = \frac{\sigma^2}{n}\);
+\(\bar{X} - \mu_0 \sim N(\mu - \mu_0, \frac{\sigma^2}{n})\)
+
+se \(H_0\) è vera, \(\mu = \mu_0\), quindi \(E(\bar{X} - \mu_0) = 0\), \(var(\bar{X} - \mu_0) = \frac{\sigma^2}{n}\), quindi \(\bar{X} - \mu_0 \sim N(0, \frac{\sigma^2}{n})\)
+
+se \(H_0\) è falsa, \(\mu \neq \mu_0\), quindi \(E(\bar{X} - \mu_0) = \mu - \mu_0\), \(var(\bar{X} - \mu_0) = \frac{\sigma^2}{n}\), quindi \(\bar{X} - \mu_0 \sim N(\mu - \mu_0, \frac{\sigma^2}{n})\)
+come faccio a calcolare la distribuzione di \(\bar{X} - \mu_0\)? 
+\( \frac{\bar{X} - \mu_0}{\sigma / \sqrt{n}} = \frac{\bar{X} - \mu}{\sigma / \sqrt{n}} + \frac{\mu - \mu_0}{\sigma / \sqrt{n}} \); la prima è una normale standard e la seconda è un numero. il tutto quindi \(\sim N( \frac{\mu - \mu_0}{\sigma / \sqrt{n}} ,1)\)
+
+
+se prendo \( Z_0 = \frac{\bar{X} - \mu_0}{\sigma / \sqrt{n}} \sim N(0,1)\) se \(H_0\) è vera; diventa pivotale
+
+\(RC_\alpha = \{ |Z_0| > z_{\alpha/2} \}\) (regioni critiche, cioè i valori di \(Z_0\) per cui rifiuto \(H_0\))
+
+\(P(|Z_0| > z_{\alpha/2} | H_0 \text{ vera}) = \alpha\)
+
+
+.....
+
+
+Quanti dati devo raccogliere? devo decidere \(\alpha\), \(\beta\) e la distanza minima \(\delta^* = |\mu - \mu_0|\) che voglio rilevare tra il vero valore e quello ipotizzato
+
+\subsubsection{p-value}
+
+Il p-value è la probabilità di osservare un valore del test statistico almeno estremo quanto quello osservato, assumendo che l'ipotesi nulla sia vera. In altre parole, il p-value misura quanto sono compatibili i dati osservati con l'ipotesi nulla.
+
+Se il p-value è minore del livello di significatività \(\alpha\) scelto, allora rifiutiamo l'ipotesi nulla \(H_0\) a favore dell'ipotesi alternativa \(H_1\). Se il p-value è maggiore o uguale a \(\alpha\), allora non rifiutiamo \(H_0\).
+
+\(RC_\alpha: p_{value} < \alpha\)
+
+ho una soglia per decidere se rifiutare o meno \(H_0\), senza decidere \(\alpha\) a priori
+
+\subsubsection{test unilatero Z a destra}
+
+\(H_0: \mu = \mu_0\)
+\(H_1: \mu > \mu_0\)
+
+\( Z_0 = \frac{\bar{X} - \mu_0}{\sigma / \sqrt{n}} \)
+
+\(RC_\alpha = \{ Z_0 > z_{\alpha} \}\)
+\(P(Z_0 > z_{\alpha} | H_0 \text{ vera}) = \alpha\)
+
+come calcolo il p-value? è solo l'area a destra
+\(p_{value} = P(Z > Z_0 | H_0 \text{ vera}) = 1 - \Phi(Z_0)\)
+
+
+\subsubsection{test asintotico Z}
+
+\(X_1, X_2, ..., X_n \sim b(p)\), \(\theta = p\)
+
+\(H_0: p = p_0\)
+
+\( H_1: p \neq p_0\)
+
+\( \hat{p} = \bar{X} = \frac{1}{n} \sum_{i=1}^{n} X_i\)
+
+\( z_0 = \frac{\hat{p} - p_0}{\sqrt{\frac{p_0(1-p_0)}{n}}} \sim N(0,1) \) per \(n\) grande se vale il TCL e con \(H_0\)
+
+\(RC_\alpha = \{ |z_0| > z_{\alpha/2} \}\)
+
+\(np_0 >= 5 \) numero medio di 1 se \(H_0\) è vera
+
+
+\subsubsection{Test t di Student per la media con varianza sconosciuta}
+
+\(X_1, X_2, ..., X_n \sim N(\mu, \sigma^2)\), \(\sigma^2\) non noto, iid. \(\mu = \theta\)
+
+ipotesi nulla \(H_0: \mu = \mu_0\)
+
+ipotesi alternativa \(H_1: \mu \neq \mu_0\) (bilaterale)
+
+scelgo uno stimatore puntuale: media campionaria \(\hat{\theta} = \bar{X}\)
+
+statistica test: \( t_0 = \frac{\bar{X} - \mu_0}{S / \sqrt{n}} \sim t_{n-1} \) se \(H_0\) è vera
+
+\(RC_\alpha = \{ |t_0| > t_{\alpha/2, n-1} \}\)
+
+se \(n\) cresce, \(t_{n-1} \rightarrow N(0,1)\)
+
+\subsubsection{Test chi quadro per la varianza}
+
+lo spostamento è misurato tramite rapporto e non differenza
+
+\(X_1, X_2, ..., X_n \sim N(\mu, \sigma^2)\), \(\mu\) nota o ignota, iid. \(\sigma^2 = \theta\)
+
+ipotesi nulla \(H_0: \sigma^2 = \sigma_0^2\)
+ipotesi alternativa \(H_1: \sigma^2 \neq \sigma_0^2\) (bilaterale)
+
+scelgo uno stimatore puntuale: varianza campionaria \(\hat{\theta} = S^2 = \frac{1}{n-1} ((x_1-\bar{x}) + .. )^2\)
+
+statistica test: \(\chi^2_0 = \frac{(n-1)S^2}{\sigma_0^2} \sim \chi^2_{n-1}\) se \(H_0\) è vera
+
+se \(H_0\) è falsa, avrò un'inflazione/ compressione della distribuzione della chi quadro (prima, per esempio la t di Student, era traslata, visto che era una differenza)
+
+\(RC_\alpha = \{ \chi^2_0 < \chi^2_{\alpha/2, n-1} \text{ o } \chi^2_0 > \chi^2_{1-\alpha/2, n-1} \}\)
+
+\section{Supervised Learning}
+
+classificazione: binary o multiclass. la quantità da predirre è una classe o un'etichetta
+
+regressione: la quantità da predirre è continua
+
+ci sono due approcci che possiamo seguire:
+\begin{enumerate}
+    \item induttivo - deduttivo: prima costruisco un modello, poi lo applico ai dati. esempio: regressione lineare (regressione), alberi decisionali, reti neurali, regressione logistica (classificazione). Massimizza l'interpretabilità
+    \item basato sui dati: non costruisco un modello, ma utilizzo i dati per fare predizioni. esempio: k-nearest neighbors (regressione - classificazione), support vector machines. Massimizza la performance predittiva
+\end{enumerate}
+
+\subsection{Regressione lineare}
+
+perchè facciamo predizione? in alcuni casi vogliamo sapere quantità che non si sono ancora verificate. in altri casi, vogliamo avere modelli descrittivi della realtà
+
+residual sum of squares (RSS): somma dei quadrati degli errori di predizione sui dati di training. vogliamo minimizzare questa quantità
+\(RSS(\beta) = \sum_{i=1}^{n} (y_i - x_i^T \beta)^2 = \sum_{i=1}^{n} e_i\)
+
+il modello matematico è quello di una retta:
+
+\(y = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + ... + \beta_p x_p + \epsilon\)
+
+\(y = X \beta + \epsilon\)
+
+se prendiamo due stime \(\hat{\beta}_1\) e \(\hat{\beta}_2\), possiamo predirre \(\hat{y} = \hat{\beta}_0 + \hat{\beta}_1 x_1 \)
+
+indice di buon adattamento: \(R^2 = 1 - \frac{RSS}{TSS} = 1 - \frac{\sum (y_i - \hat{y}_i)^2}{\sum (y_i - \bar{y})^2}\)
+\(R^2\) misura la proporzione della varianza di \(y\) spiegata dal modello. varia tra 0 e 1, dove 1 indica un adattamento perfetto. più è alto, meglio è.
+mi dice quanto è buono il fit tra la retta e il training set; che è molto diverso (dipende) dalla popolazione su cui sto facendo inferenza
+
+\(TSS = \sum (y_i - \bar{y})^2\) total sum of squares, misura la varianza totale di \(y\) modello dummy con solo la media
+
+
+la correlazione mi dice quanto sono legate tra loro due variabili. L'interazione è diversa: cerco di capire se il fatto che ci siano due variabili insieme cambia il valore di \(y\) rispetto a quando sono da sole.
+
+Un modello puramente additivo non ha interazioni tra le variabili. 
+
+L'interazione con un modello a tre variabili si fa partendo dai valori a coppie; se vedo che queste hanno senso, posso aggiungere il termine di interazione a tre, che aggiunge un ulteriore livello di complessità al modello.
+
+overfitting: il modello si adatta troppo bene ai dati di training, ma non generalizza bene sui dati di test. 
+una tecnica per evitare l'overfitting è la cross-validation, per esempio la leave one out validation. in questo modo, utilizzo tutti i dati per fare il training, ma valuto la performance su un dato che non ho mai visto prima.
+
+intervalli di confidenza \(\neq\) intervalli di predizione
+
+\subsection{Regressione KNN}
+
+k-nearest neighbors (KNN): metodo non parametrico per la classificazione e la regressione.
+per la classificazione, assegna la classe più comune tra i k vicini più prossimi
+
+\subsection{Logistic regression}
+
+Uso una sigmoide, una curva con due asintoti orizzontali a 0 e 1, che mappa qualsiasi valore reale in un valore compreso tra 0 e 1. 
+
+\(p(X) = P(Y=1|X) = \frac{e^{\beta_0 + \beta_1 X}}{1 + e^{\beta_0 + \beta_1 X}} = \frac{1}{1 + e^{-(\beta_0 + \beta_1 X)}}\)
+
+con un po' di algebra, ottengo che:
+\(\log(\frac{p(X)}{1 - p(X)}) = \beta_0 + \beta_1 X\)
+questa quantità è il log-odds, il logaritmo del rapporto tra la probabilità di successo e la probabilità di insuccesso, che è una quantità lineare in \(X\).
+
+Utilizzo degli algoritmi di ottimizzazione/ ricerca numerica per trovare i valori di \(\beta_0\) e \(\beta_1\) che massimizzano la verosimiglianza dei dati osservati (newton-rapson)
+
+con la massima verosimiglianza, ottengo stime non distorte, efficienti e asintoticamente normali, quindi è molto importante che la numerosità sia abbastanza grande
+
+\section{Unsupervised Learning}
+
+Knowledge discovery, trovare le features dell'evento che sto studiando
+
+Anche usate per fare compressione efficiente dei dati
+
+\subsection{K means clustering}
+
+Posso prendere come centroide il baricentro o il punto più vicino al baricentro (medoid)
+Algoritmo iterativo: scelgo k centroidi iniziali, assegno ogni punto al centroide più vicino, ricalcolo i centroidi come baricentri dei punti assegnati, ripeto fino a che i centroidi non cambiano più
+
+\subsection{hierarchical clustering}
+metodo agglomerativo: parto da ogni punto come un cluster a sè stante, poi unisco i cluster più vicini fino a che non rimane un solo cluster
+
+Posso tagliare poi quello che ho ottenuto per ottenere quanti cluster voglio
+
+
+\subsection{Riduzione dimensionale - PCA}
+
+La PCA (principal component analysis) è un metodo di riduzione della dimensionalità che trasforma un insieme di variabili correlate in un insieme di variabili non correlate chiamate componenti principali. Le componenti principali sono combinazioni lineari delle variabili originali e sono ordinate in modo tale che la prima componente principale cattura la massima varianza possibile, la seconda componente principale cattura la massima varianza possibile rimanente, e così via.
+
+
+\section{References}
+The elements of statistical learning {Hastle and Tibshirani, 2009}
+
+An introduction to statistical learning with applications in R {James, Witten, Hastie and Tibshirani, 2013}
+
+RStudio IDE posit.com 
+
+
+% ------------------------------------------------------------------------------
+
+\newpage
+
+
+\section{MC Methods}
+
+
+Le simulazioni di monte carlo sono degli algoritmi che si basano sull'uso di numeri random ripetuti per ottenere risultati numerici. 
+
+Es. portafoglio di investimenti; vogliamo capire la probabilità di perdita. Possiamo simulare l'andamento del portafoglio in diversi scenari di mercato e vedere in quanti casi si perde denaro; questo richiede un modello per l'andamento di ogni asset
+
+(saper scrivere un codice)
+
+il modello per gli investimenti più usato è la random walk
+
+sottostante: oggetto da cui dipende il valore di un altro oggetto, il derivato
+
+Legge dei grandi numeri
+
+\(\{x_i\}_{i>0}\) i.i.d. con media \(\mu\) e varianza \(\sigma^2\). Se prendiamo \(Y(n) = \frac{1}{n} \sum_{i=1}^{n} \) ...
+
+Teorema centrale del limite
+
+\(\{x_i\}_{i>0}\) i.i.d. con media \(\mu\) e varianza \(\sigma^2\). se prendiamo \(Z(n) = \frac{1}{\sigma \sqrt{n}} \sum_{i=1}^{n} (x_i - n \mu)\) allora \(Z(n) \to N(0,1)\) in distribuzione se \(n \to \infty\)
+
+
+
+
+\section{Random Generator}
+
+\section{Variance Reduction}
+
+Se abbiamo un intervallo di confidenza, abbassando la varianza il nostro intervallo di confidenza si restringe
+
+possiamo far due cose:
+\begin{itemize}
+    \item aumentare il numero di simulazioni
+    \item ridurre la varianza
+\end{itemize}
+
+prendiamo uno stimatore non distorto, ovvero uno la cui media è uguale al valore che vogliamo stimare. prendiamo ...
+
+variabile antitetica oppure controllo di varianza
+
+
+
+
+\section{VAR}
+
+\section{Jump Process}
+
+\section{Survival Probability}
+
+\section{Feynman Kac}
+
+\section{Sampling Continuous Process}
+
+\section{Jump Diffusion Process}
+
+
+
+
+
+
+
+% ------------------------------------------------------------------------------
+% Reference and Cited Works
+% ------------------------------------------------------------------------------
+
+% \bibliographystyle{IEEEtran}
+% \bibliography{References.bib}
+
+% ------------------------------------------------------------------------------
+
+\end{document}
